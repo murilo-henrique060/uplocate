@@ -1,4 +1,3 @@
-import logging
 import os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -6,8 +5,6 @@ from subprocess import run
 
 from engines.icons_engine import IconsEngine
 from engines.preferences_engine import PreferencesEngine
-
-logger = logging.getLogger(__name__)
 
 HOME_DIR = str(Path.home())
 HOME_PREFIX = HOME_DIR.rstrip('/') + '/'
@@ -36,7 +33,6 @@ class SearchEngine:
     def __run_plocate(self, limit: int, patterns: list[str]) -> list[str]:
         cmd = ['plocate', '-l', str(limit), '-i', '--', *patterns]
         data = run(cmd, capture_output=True, text=True)
-        logger.debug(data)
         if not data.stdout:
             return []
         return [line for line in data.stdout.splitlines() if line]
@@ -111,11 +107,13 @@ class SearchEngine:
         return paths[:limit]
 
     def __parse(self, paths: list[str]) -> list[dict]:
-        """Format selected paths for Ulauncher result items."""
+        """Select the number of itens specified on uplocate_norows, and parse the output."""
         return [{
             'icon': self.icons.get_icon(p),
             'title': os.path.basename(p) or p,
             'description': p.replace(HOME_DIR, '~', 1) if p.startswith(HOME_DIR) else p,
+            'path': p,
+            'is_dir': os.path.isdir(p),
         } for p in paths]
 
     def search(self, query: str) -> list[dict]:
