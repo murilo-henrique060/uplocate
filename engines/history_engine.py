@@ -11,9 +11,7 @@ MAX_HISTORY_ITEMS = 50
 
 
 def _default_history_path() -> Path:
-    xdg_data = os.environ.get('XDG_DATA_HOME', '').strip()
-    base = Path(xdg_data) if xdg_data else Path.home() / '.local' / 'share'
-    return base / 'uplocate' / 'history.json'
+    return Path(__file__).resolve().parent.parent / 'data' / 'history.json'
 
 
 class HistoryEngine:
