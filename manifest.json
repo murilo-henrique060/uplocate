@@ -20,14 +20,14 @@
             "type": "input",
             "name": "Items to show",
             "description": "Maximum number of rows the search returns",
-            "default_value": "5"
+            "default_value": "10"
         },
         {
             "id": "uplocate_nload",
             "type": "input",
             "name": "Itens loaded on search",
             "description": "Maximum number of items loaded during the search",
-            "default_value": "1000"
+            "default_value": "100"
         }
     ]
 }

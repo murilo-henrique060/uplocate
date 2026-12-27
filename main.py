@@ -29,6 +29,7 @@ class UPlocateExtension(Extension):
 class KeywordQueryEventListener(EventListener):
     def __init__(self):
         self.prefs = PreferencesEngine.get_instance()
+        self.search_engine = SearchEngine()
 
     def on_event(self, event, extension):
         query = event.get_argument()
@@ -37,8 +38,7 @@ class KeywordQueryEventListener(EventListener):
         if query is None:
             return RenderResultListAction([])
 
-        search_engine = SearchEngine()
-        search_results = search_engine.search(query)
+        search_results = self.search_engine.search(query)
 
         return RenderResultListAction([
             ExtensionResultItem(
