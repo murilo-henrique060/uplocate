@@ -26,14 +26,3 @@ A fast file and folder search extension for [Ulauncher](https://ulauncher.io/) p
 | Keyword | `uplocate_kw` | `up` | Trigger keyword in Ulauncher |
 | Items to show | `uplocate_norows` | `10` | Maximum number of rows returned |
 | Items loaded on search | `uplocate_nload` | `100` | Maximum number of candidate items loaded from `plocate` |
-
-## Project Structure
-
-- `main.py` — Ulauncher extension entrypoint and event listeners (`KeywordQueryEvent`, `ItemEnterEvent`)
-- `engines/search_engine.py` — Parallel `plocate` search and ranking
-- `engines/icons_engine.py` — Stdlib desktop icon theme resolver
-- `engines/history_engine.py` — Bounded local history storage (`data/history.json`)
-- `engines/preferences_engine.py` — Live preferences management
-- `engines/validation_engine.py` — Input preference validators
-- `images/` — Extension and fallback icons
-- `data/` — Runtime extension data (`history.json`)
