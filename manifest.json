@@ -1,0 +1,33 @@
+{
+    "required_api_version": "2",
+    "name": "UPlocate",
+    "description": "Better files and folders search extension using plocate",
+    "developer_name": "murilo-henrique060",
+    "icon": "images/icon.png",
+    "options": {
+        "query_debounce": 0
+    },
+    "preferences": [
+        {
+            "id": "uplocate_kw",
+            "type": "keyword",
+            "name": "UPlocate",
+            "description": "Search files and folders",
+            "default_value": "up"
+        },
+        {
+            "id": "uplocate_norows",
+            "type": "input",
+            "name": "Items to show",
+            "description": "Maximum number of rows the search returns",
+            "default_value": "5"
+        },
+        {
+            "id": "uplocate_nload",
+            "type": "input",
+            "name": "Itens loaded on search",
+            "description": "Maximum number of items loaded during the search",
+            "default_value": "1000"
+        }
+    ]
+}
